@@ -1,0 +1,380 @@
+/* ------------------------------
+   1. Falling
+--------------------------------*/
+.falling {
+  animation: falling 1.5s linear infinite;
+}
+
+@keyframes falling {
+  0% {
+    top: -30%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+/* ------------------------------
+2. Bouncing
+--------------------------------*/
+.bouncing {
+  animation: bouncing 2s ease-in-out infinite;
+}
+
+@keyframes bouncing {
+  0%,
+  100% {
+    top: 75%; /* bolden rører bunden */
+    animation-timing-function: ease-in;
+  }
+  50% {
+    top: 5%; /* højeste punkt */
+    animation-timing-function: ease-out;
+  }
+}
+
+/* ------------------------------
+   3. Drop
+--------------------------------*/
+.drop {
+  animation: drop 1.5s ease-out forwards;
+}
+
+@keyframes drop {
+  0% {
+    top: -30%;
+  }
+  80% {
+    top: 70%;
+  }
+  100% {
+    top: 70%;
+  }
+}
+
+/* ------------------------------
+   4. Pattern (bevægelse i mønster)
+--------------------------------*/
+.pattern {
+  animation: pattern 3s linear infinite;
+}
+
+@keyframes pattern {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(100%, 0);
+  }
+  50% {
+    transform: translate(100%, 100%);
+  }
+  75% {
+    transform: translate(0, 100%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* ------------------------------
+   5. Zoom out
+--------------------------------*/
+.zoom_out {
+  animation: zoomOut 2s ease-in-out infinite;
+}
+
+@keyframes zoomOut {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0.1);
+  }
+}
+
+/* ------------------------------
+   6. Zoom in
+--------------------------------*/
+.zoom_in {
+  animation: zoomIn 2s ease-in-out infinite alternate;
+}
+
+@keyframes zoomIn {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(3);
+  }
+}
+
+/* ------------------------------
+   7. Fade out
+--------------------------------*/
+.fade_out {
+  animation: fadeOut 3s linear infinite alternate;
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------
+   8. Fade in
+--------------------------------*/
+.fade_in {
+  animation: fadeIn 3s linear infinite alternate;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* ------------------------------
+   9. Rotation
+--------------------------------*/
+.rotation {
+  animation: rotation 2s linear infinite;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ------------------------------
+   10. Rotation II (om et punkt udenfor sig selv)
+--------------------------------*/
+.rotation2 {
+  animation: rotation2 3s linear infinite;
+  transform-origin: center center; /* bolden roterer omkring midten af boksen */
+}
+
+@keyframes rotation2 {
+  0% {
+    transform: rotate(0deg) translateX(200%) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateX(200%) rotate(-360deg);
+  }
+}
+
+/* ------------------------------
+   11. Glow (lys-effekt)
+--------------------------------*/
+.glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  0% {
+    filter: brightness(100%);
+  }
+  100% {
+    filter: brightness(200%) drop-shadow(0 0 20px yellow);
+  }
+}
+
+/* ------------------------------
+   12. Blur to gray
+--------------------------------*/
+.blur_to_gray {
+  animation: blurGray 4s ease-in-out infinite;
+}
+
+@keyframes blurGray {
+  0% {
+    transform: translateX(0);
+    filter: none;
+  }
+  25% {
+    transform: translateX(50%) rotate(10deg);
+    filter: grayscale(50%) blur(2px);
+  }
+  50% {
+    transform: translateX(0) rotate(-10deg);
+    filter: grayscale(100%) blur(4px);
+  }
+  100% {
+    transform: translateX(0);
+    filter: none;
+  }
+}
+
+/* ------------------------------
+   13. Pulse
+--------------------------------*/
+.pulse {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(100%);
+  }
+  50% {
+    transform: scale(1.2);
+    filter: brightness(130%);
+  }
+}
+
+/* ------------------------------
+   14. Overshoot (cubic-bezier)
+--------------------------------*/
+.overshoot {
+  animation: overshoot 2s cubic-bezier(0.6, -0.28, 0.735, 0.045) infinite;
+}
+
+@keyframes overshoot {
+  0% {
+    left: 0%;
+  }
+  80% {
+    left: 80%;
+  }
+  100% {
+    left: 70%;
+  }
+}
+
+/* ------------------------------
+   15. Bounce (aftagende hop)
+--------------------------------*/
+.bounce {
+  animation: bounce-move 4s ease-out forwards;
+}
+
+@keyframes bounce-move {
+  0% {
+    left: 0%;
+    top: 0%;
+  }
+  10% {
+    top: 50%;
+  }
+  20% {
+    top: 75%;
+  }
+  30% {
+    top: 55%;
+  }
+  40% {
+    top: 75%;
+  }
+  50% {
+    top: 60%;
+  }
+  60% {
+    top: 75%;
+  }
+  70% {
+    top: 65%;
+  }
+  80% {
+    top: 75%;
+  }
+  90% {
+    top: 70%;
+  }
+  100% {
+    top: 75%;
+    left: 75%; /* bolden ender ude til højre */
+  }
+}
+
+/* ------------------------------
+   16. Squash (deformeret hop)
+--------------------------------*/
+.squash {
+  animation: squashInside 6s linear infinite;
+  transform-origin: center center;
+}
+
+@keyframes squashInside {
+  /* Start: øverst midt */
+  0% {
+    transform: translate(0, -150%) scale(1, 1);
+  }
+
+  /* Bevæger sig mod højre kant midt (normal størrelse) */
+  18% {
+    transform: translate(140%, 0) scale(1, 1);
+  }
+
+  /* Rammer højre kant midt - mast vandret */
+  20% {
+    transform: translate(150%, 0) scale(0.7, 1.3);
+  }
+
+  /* Forlader højre kant - tilbage til normal */
+  22% {
+    transform: translate(140%, 0) scale(1, 1);
+  }
+
+  /* Bevæger sig ned til bunden midt (normal størrelse) */
+  38% {
+    transform: translate(0, 140%) scale(1, 1);
+  }
+
+  /* Rammer bunden midt - mast lodret */
+  40% {
+    transform: translate(0, 150%) scale(1.3, 0.7);
+  }
+
+  /* Forlader bunden - tilbage til normal */
+  42% {
+    transform: translate(0, 140%) scale(1, 1);
+  }
+
+  /* Bevæger sig mod venstre kant midt (normal størrelse) */
+  58% {
+    transform: translate(-140%, 0) scale(1, 1);
+  }
+
+  /* Rammer venstre kant midt - mast vandret */
+  60% {
+    transform: translate(-150%, 0) scale(0.7, 1.3);
+  }
+
+  /* Forlader venstre kant - tilbage til normal */
+  62% {
+    transform: translate(-140%, 0) scale(1, 1);
+  }
+
+  /* Bevæger sig op til toppen midt (normal størrelse) */
+  78% {
+    transform: translate(0, -140%) scale(1, 1);
+  }
+
+  /* Rammer toppen midt - mast lodret */
+  80% {
+    transform: translate(0, -150%) scale(1.3, 0.7);
+  }
+
+  /* Forlader toppen - tilbage til normal */
+  82% {
+    transform: translate(0, -140%) scale(1, 1);
+  }
+
+  /* Tilbage til start (normal størrelse) */
+  100% {
+    transform: translate(0, -150%) scale(1, 1);
+  }
+}
